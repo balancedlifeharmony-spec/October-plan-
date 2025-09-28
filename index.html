@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>October Goal Planning Template</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Kalam', cursive;
+            min-height: 100vh;
+        }
+
+        .notebook {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fefefe;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spiral-binding {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: linear-gradient(to right, #e0e0e0, #f0f0f0);
+            border-right: 2px solid #ddd;
+        }
+
+        .spiral-holes {
+            position: absolute;
+            left: 15px;
+            top: 30px;
+            bottom: 30px;
+        }
+
+        .hole {
+            width: 10px;
+            height: 10px;
+            background: #333;
+            border-radius: 50%;
+            margin-bottom: 25px;
+        }
+
+        .page {
+            margin-left: 50px;
+            padding: 40px 40px 40px 20px;
+            background-image: 
+                linear-gradient(transparent 39px, #e3e3e3 40px, transparent 41px);
+            background-size: 100% 40px;
+            line-height: 40px;
+            position: relative;
+        }
+
+        .red-margin {
+            position: absolute;
+            left: 70px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ff6b6b;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+            border: 3px solid #3498db;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background: rgba(52, 152, 219, 0.05);
+            line-height: 1.2;
+        }
+
+        .section-header {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e50;
+            border: 2px solid #2c3e50;
+            padding: 8px 12px;
+            margin: 25px 0 15px 0;
+            display: inline-block;
+            border-radius: 5px;
+            background: rgba(44, 62, 80, 0.05);
+            line-height: 1.2;
+        }
+
+        .question {
+            font-size: 14px;
+            color: #34495e;
+            margin: 15px 0 5px 0;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .input-field {
+            background: transparent;
+            border: none;
+            border-bottom: 2px dotted #bdc3c7;
+            font-family: 'Kalam', cursive;
+            font-size: 14px;
+            color: #2c3e50;
+            width: 100%;
+            padding: 5px 0;
+            margin: 5px 0 15px 0;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-bottom: 2px solid #3498db;
+        }
+
+        .input-field::placeholder {
+            color: #95a5a6;
+            font-style: italic;
+        }
+
+        .textarea-field {
+            background: transparent;
+            border: 2px dotted #bdc3c7;
+            border-radius: 5px;
+            font-family: 'Kalam', cursive;
+            font-size: 14px;
+            color: #2c3e50;
+            width: 100%;
+            min-height: 60px;
+            padding: 10px;
+            margin: 5px 0 15px 0;
+            outline: none;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+            line-height: 1.4;
+        }
+
+        .textarea-field:focus {
+            border-color: #3498db;
+        }
+
+        .number {
+            color: #e74c3c;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .save-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-family: 'Kalam', cursive;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: background 0.3s ease;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .save-btn:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .print-btn {
+            background: #8e44ad;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-family: 'Kalam', cursive;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 30px 10px;
+            transition: background 0.3s ease;
+            box-shadow: 0 4px 15px rgba(142, 68, 173, 0.3);
+        }
+
+        .print-btn:hover {
+            background: #7d3c98;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(142, 68, 173, 0.4);
+        }
+
+        @media print {
+            body { background: white; }
+            .save-btn, .print-btn { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .page {
+                margin-left: 30px;
+                padding: 20px 20px 20px 15px;
+            }
+            .red-margin {
+                left: 50px;
+            }
+            .spiral-binding {
+                width: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook">
+        <div class="spiral-binding">
+            <div class="spiral-holes">
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+            </div>
+        </div>
+        <div class="red-margin"></div>
+        
+        <div class="page">
+            <div class="title">
+                How to build a plan for October to actually achieve your goals:
+            </div>
+
+            <div class="section-header">VISION</div>
+            
+            <div class="question">
+                <span class="number">1.</span>One word for October:
+            </div>
+            <input type="text" class="input-field" placeholder="Enter your word for October..." id="word">
+
+            <div class="question">
+                <span class="number">2.</span>Dream outcome by Oct 31:
+            </div>
+            <textarea class="textarea-field" placeholder="Describe your ideal outcome by the end of October..." id="dream"></textarea>
+
+            <div class="question">
+                <span class="number">3.</span>How I want to feel Nov 1:
+            </div>
+            <input type="text" class="input-field" placeholder="Describe how you want to feel..." id="feeling">
+
+            <div class="section-header">ONE DOMINO</div>
+
+            <div class="question">
+                <span class="number">4.</span>My primary domino (system/habit that makes everything else easier) =
+            </div>
+            <textarea class="textarea-field" placeholder="What's the one habit or system that will make everything else easier?" id="domino"></textarea>
+
+            <div class="question">
+                <span class="number">5.</span>Why it matters (what it unlocks) =
+            </div>
+            <textarea class="textarea-field" placeholder="Explain why this domino is so important..." id="why"></textarea>
+
+            <div class="section-header">THE ONE THINGS</div>
+
+            <div class="question">
+                <span class="number">6.</span>Business Growth ONE Thing =
+            </div>
+            <input type="text" class="input-field" placeholder="Your main business growth focus..." id="business">
+
+            <div class="question">
+                <span class="number">7.</span>Personal Growth ONE Thing =
+            </div>
+            <input type="text" class="input-field" placeholder="Your main personal growth focus..." id="personal">
+
+            <div class="question">
+                <span class="number">8.</span>Health ONE Thing =
+            </div>
+            <input type="text" class="input-field" placeholder="Your main health focus..." id="health">
+
+            <div class="question">
+                <span class="number">9.</span>Relationship/Family ONE Thing =
+            </div>
+            <input type="text" class="input-field" placeholder="Your main relationship/family focus..." id="relationship">
+
+            <div class="section-header">EXECUTION</div>
+
+            <div class="question">
+                <span class="number">10.</span>Week 1 Focus (Oct 1-7):
+            </div>
+            <input type="text" class="input-field" placeholder="What will you focus on in week 1?" id="week1">
+
+            <div class="question">
+                <span class="number">11.</span>Week 2 Focus (Oct 8-14):
+            </div>
+            <input type="text" class="input-field" placeholder="What will you focus on in week 2?" id="week2">
+
+            <div class="question">
+                <span class="number">12.</span>Week 3 Focus (Oct 15-21):
+            </div>
+            <input type="text" class="input-field" placeholder="What will you focus on in week 3?" id="week3">
+
+            <div class="question">
+                <span class="number">13.</span>Week 4 Focus (Oct 22-31):
+            </div>
+            <input type="text" class="input-field" placeholder="What will you focus on in week 4?" id="week4">
+
+            <div class="question">
+                <span class="number">14.</span>Constraint I'll solve (biggest bottleneck):
+            </div>
+            <textarea class="textarea-field" placeholder="What's your biggest bottleneck and how will you solve it?" id="constraint"></textarea>
+
+            <div class="section-header">PERSONAL BOARD OF ADVISORS</div>
+
+            <div class="question">
+                <span class="number">15.</span>Strategy - long-term thinking, decision-making
+            </div>
+            <input type="text" class="input-field" placeholder="Who helps you with strategy?" id="strategy">
+
+            <div class="question">
+                <span class="number">16.</span>Systems - delegation, automation, growth
+            </div>
+            <input type="text" class="input-field" placeholder="Who helps you with systems?" id="systems">
+
+            <div class="question">
+                <span class="number">17.</span>Wealth - cash flow, investing, capital allocation
+            </div>
+            <input type="text" class="input-field" placeholder="Who helps you with wealth?" id="wealth">
+
+            <div class="question">
+                <span class="number">18.</span>Health - fitness, nutrition, sleep, recovery
+            </div>
+            <input type="text" class="input-field" placeholder="Who helps you with health?" id="healthAdvisor">
+
+            <div class="question">
+                <span class="number">19.</span>Brand - design, media, originality, lifestyle
+            </div>
+            <input type="text" class="input-field" placeholder="Who helps you with brand?" id="brand">
+
+            <div class="question">
+                <span class="number">20.</span>Audience - content, platforms, formats
+            </div>
+            <input type="text" class="input-field" placeholder="Who helps you with audience?" id="audience">
+
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="save-btn" onclick="saveData()">💾 Save My Plan</button>
+                <button class="print-btn" onclick="window.print()">🖨️ Print Plan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-save functionality
+        const fields = document.querySelectorAll('input, textarea');
+        
+        fields.forEach(field => {
+            field.addEventListener('input', () => {
+                localStorage.setItem(field.id, field.value);
+            });
+        });
+
+        // Load saved data on page load
+        window.addEventListener('load', () => {
+            fields.forEach(field => {
+                const savedValue = localStorage.getItem(field.id);
+                if (savedValue) {
+                    field.value = savedValue;
+                }
+            });
+        });
+
+        function saveData() {
+            const data = {};
+            fields.forEach(field => {
+                data[field.id] = field.value;
+            });
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'october-goal-plan.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('Your plan has been saved! ✅');
+        }
+
+        // Add some visual feedback
+        fields.forEach(field => {
+            field.addEventListener('focus', () => {
+                field.style.transform = 'scale(1.02)';
+            });
+            
+            field.addEventListener('blur', () => {
+                field.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
